@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sudoku Sederhana</title>
+  <style>
+    table {
+      border-collapse: collapse;
+      margin: 20px auto;
+    }
+    td {
+      border: 1px solid black;
+      width: 40px;
+      height: 40px;
+      text-align: center;
+    }
+    input {
+      width: 38px;
+      height: 38px;
+      text-align: center;
+      font-size: 18px;
+      border: none;
+    }
+    .fixed {
+      background-color: #ddd;
+      font-weight: bold;
+    }
+    button {
+      display: block;
+      margin: 10px auto;
+    }
+  </style>
+</head>
+<body>
+
+<h2 style="text-align:center;">Sudoku</h2>
+<table id="board"></table>
+<button onclick="checkSolution()">Cek Jawaban</button>
+
+<script>
+const puzzle = [
+  [5,3,"","",7,"","","",""],
+  [6,"","",1,9,5,"","",""],
+  ["",9,8,"","","","",6,""],
+  [8,"","","",6,"","","",3],
+  [4,"","",8,"",3,"","",1],
+  [7,"","","",2,"","","",6],
+  ["",6,"","","","",2,8,""],
+  ["","","",4,1,9,"","",5],
+  ["","","","",8,"","",7,9]
+];
+
+const solution = [
+  [5,3,4,6,7,8,9,1,2],
+  [6,7,2,1,9,5,3,4,8],
+  [1,9,8,3,4,2,5,6,7],
+  [8,5,9,7,6,1,4,2,3],
+  [4,2,6,8,5,3,7,9,1],
+  [7,1,3,9,2,4,8,5,6],
+  [9,6,1,5,3,7,2,8,4],
+  [2,8,7,4,1,9,6,3,5],
+  [3,4,5,2,8,6,1,7,9]
+];
+
+const board = document.getElementById("board");
+
+for (let i = 0; i < 9; i++) {
+  let row = document.createElement("tr");
+  for (let j = 0; j < 9; j++) {
+    let cell = document.createElement("td");
+    let input = document.createElement("input");
+
+    if (puzzle[i][j] !== "") {
+      input.value = puzzle[i][j];
+      input.disabled = true;
+      input.classList.add("fixed");
+    }
+
+    input.id = `cell-${i}-${j}`;
+    cell.appendChild(input);
+    row.appendChild(cell);
+  }
+  board.appendChild(row);
+}
+
+function checkSolution() {
+  let correct = true;
+
+  for (let i = 0; i < 9; i++) {
+    for (let j = 0; j < 9; j++) {
+      let val = document.getElementById(`cell-${i}-${j}`).value;
+      if (parseInt(val) !== solution[i][j]) {
+        correct = false;
+      }
+    }
+  }
+
+  if (correct) {
+    alert("Benar! 🎉");
+  } else {
+    alert("Masih ada yang salah!");
+  }
+}
+</script>
+
+</body>
+</html>
